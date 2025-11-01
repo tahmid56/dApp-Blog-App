@@ -3,7 +3,8 @@
     "demo_backend": {
       "candid": "src/demo_backend/demo_backend.did",
       "package": "demo_backend",
-      "type": "rust"
+      "type": "rust",
+      "main": "src/demo_backend/src/lib.rs"
     },
     "demo_frontend": {
       "dependencies": [

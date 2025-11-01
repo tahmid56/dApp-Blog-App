@@ -1,3 +1,62 @@
+type Blog = record {
+  id : text;
+  title : text;
+  updated_at : opt nat64;
+  published : bool;
+  description : text;
+  created_at : nat64;
+  author_id : text;
+};
+type Comment = record {
+  id : text;
+  updated_at : opt nat64;
+  content : text;
+  blog_id : text;
+  created_at : nat64;
+  user_id : text;
+};
+type CommentResponse = record {
+  id : text;
+  user_name : text;
+  content : text;
+  blog_id : text;
+  created_at : nat64;
+  user_id : text;
+};
+type ErrorResponse = record { status : nat16; data : text; message : text };
+type LoginResponse = record { id : text; name : text; email : text };
+type LoginUser = record { password : opt text; email : opt text };
+type RegisterUser = record {
+  password : opt text;
+  name : opt text;
+  email : opt text;
+};
+type Result = variant { Ok : LoginResponse; Err : ErrorResponse };
+type UpdateBlog = record {
+  title : opt text;
+  published : opt bool;
+  description : opt text;
+};
+type UpdateComment = record { content : opt text };
+type User = record { id : text; password : text; name : text; email : text };
 service : {
-    "greet": (text) -> (text) query;
+  blog_list : (opt nat64, opt nat64) -> (vec Blog) query;
+  comment_list : (opt nat64, opt nat64) -> (vec CommentResponse) query;
+  comments_by_blog_id : (text, opt nat64, opt nat64) -> (
+      vec CommentResponse,
+    ) query;
+  create_blog : (text, text, text) -> (Blog);
+  create_comment : (text, text, text) -> (Comment);
+  delete_blog_by_id : (text) -> (bool);
+  delete_comment : (text) -> (bool);
+  echo : (text) -> (text);
+  get_blog_by_id : (text) -> (opt Blog) query;
+  get_blogs_by_author_id : (text) -> (vec Blog) query;
+  hello : () -> (text) query;
+  login : (LoginUser) -> (Result);
+  publish_blog : (text) -> (bool);
+  register_user : (RegisterUser) -> (Result);
+  update_blog_by_id : (text, UpdateBlog) -> (Blog);
+  update_comment : (text, UpdateComment) -> (bool);
+  user_list : () -> (vec User) query;
 }
